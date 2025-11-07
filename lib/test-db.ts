@@ -1,12 +1,17 @@
-import { sql } from '@vercel/postgres';
+import { Client } from 'pg';
 
 export async function testConnection() {
+    const client = new Client({
+        connectionString: process.env.POSTGRES_URL,ssl:{rejectUnauthorized:false},
+    });
+
     try {
-        const { rows } = await sql `SELECT NOW();`;
-        console.log('✅ Connected to Postgres! Current time:', rows[0].now);
+        const res= await client.query(`SELECT NOW()`);
+        console.log('✅ Connected to Postgres! Current time:', res.rows[0].now);
         return true;
     } catch (err) {
         console.error('❌ Database connection failed:', err);
-        return false;
+    } finally {
+        await client.end();
     }
 }

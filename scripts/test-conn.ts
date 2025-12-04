@@ -1,13 +1,10 @@
 import dotenv from 'dotenv';
+import { testConnection } from '@/lib/test-db';
 
-import { testConnection } from "@/lib/test-db";
-
-dotenv.config({
-    path: `.env.local`,
-});
+dotenv.config({ path: '.env.local' });
 
 (async () => {
     await testConnection();
-    console.log('Test Completed')
-    process.exit(0)
+    console.log('Test completed');
+    process.exit(0);
 })();

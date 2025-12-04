@@ -1,0 +1,14 @@
+[
+  {
+    "username": "angelc",
+    "email": "angel.carter@university.edu",
+    "role": "teacher",
+    "password": "56692003"
+  },
+  {
+    "username": "student1",
+    "email": "student.one@student.university.edu",
+    "role": "student",
+    "password": "1234"
+  }
+]

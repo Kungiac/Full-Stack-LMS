@@ -1,7 +1,10 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
-  /* config options here */
+  // Ensure Turbopack uses the repository root when Next infers the wrong workspace
+  turbopack: {
+    root: ".",
+  },
 };
 
 export default nextConfig;

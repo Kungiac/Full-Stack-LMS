@@ -1,6 +1,6 @@
 "use client";
 
-import { useRouter, useSearchParams } from "next/navigation";
+import { useRouter } from "next/navigation";
 import { useState, Suspense } from "react";
 
 const STUDENT_MODE = "student";
@@ -8,7 +8,6 @@ const ADMIN_MODE = "admin";
 
 function LoginForm() {
   const router = useRouter();
-  const searchParams = useSearchParams();
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [isLoading, setIsLoading] = useState(false);
@@ -52,9 +51,8 @@ function LoginForm() {
 
       console.log("Login successful, response data:", data);
 
-      // Check if there was an original redirectTo param, otherwise determine based on login mode
-      const originalRedirect = searchParams.get("redirectTo");
-      let destination = originalRedirect || data.redirectTo;
+      // Determine redirect destination based on login mode
+      let destination = data.redirectTo;
       
       // If no explicit redirect, route based on login mode
       if (!destination) {
@@ -69,7 +67,6 @@ function LoginForm() {
         }
       }
 
-      console.log("Original redirect param:", originalRedirect);
       console.log("Auth endpoint redirectTo:", data.redirectTo);
       console.log("Login mode:", loginMode);
       console.log("Final destination:", destination);
@@ -202,7 +199,11 @@ function LoginForm() {
 
 export default function LoginPage() {
   return (
-    <Suspense fallback={<div>Loading...</div>}>
+    <Suspense fallback={
+      <div className="min-h-screen flex items-center justify-center bg-gradient-to-br from-slate-900 via-slate-800 to-slate-700">
+        <div className="text-white text-xl">Loading...</div>
+      </div>
+    }>
       <LoginForm />
     </Suspense>
   );

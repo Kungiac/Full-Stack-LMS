@@ -1,10 +1,20 @@
-import { redirect } from "next/navigation";
+"use client";
 
-export const dynamic = "force-dynamic";
+import { useEffect } from "react";
+import { useRouter } from "next/navigation";
 
 export default function Home() {
-  // Redirect to login page
-  redirect("/login");
+  const router = useRouter();
+  
+  useEffect(() => {
+    router.replace("/login");
+  }, [router]);
+
+  return (
+    <div className="min-h-screen flex items-center justify-center bg-gradient-to-br from-slate-900 via-slate-800 to-slate-700">
+      <div className="text-white text-xl">Redirecting...</div>
+    </div>
+  );
 }
 
 

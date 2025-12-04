@@ -1,7 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import { SESSION_COOKIE_NAME, parseSession } from "@/lib/auth";
 
-const PUBLIC_PATHS = ["/login", "/api/auth/session"];
+const PUBLIC_PATHS = ["/login", "/api/auth/session", "/"];
 
 function isPublicPath(pathname: string) {
   if (pathname.startsWith("/_next") || pathname.startsWith("/favicon")) {

@@ -10,7 +10,6 @@ import {
   serializeSession,
   SessionRole,
 } from "@/lib/auth";
-import type { NextRequest, NextResponse } from "next/server";
 
 // Supabase settings
 const SUPABASE_URL = process.env.SUPABASE_URL;
